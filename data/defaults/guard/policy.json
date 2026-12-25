@@ -1,0 +1,13 @@
+[
+  {"caller": "*", "action": "can.send", "class": "vehicle", "decision": "deny",
+   "note": "ESCA never sends on the vehicle bus"},
+  {"caller": "cloud", "action": "update", "class": "system", "levels": [0], "decision": "allow",
+   "require": {"ignition": "off"}, "note": "updates only parked and at L0"},
+  {"caller": "llm", "decision": "confirm", "levels": [0, 1],
+   "note": "the assistant's writes need the user's approval"},
+  {"caller": "iot", "class": "actuator", "levels": [0, 1], "decision": "allow"},
+  {"caller": "iot", "class": "sensor", "levels": [0, 1, 2], "decision": "allow"},
+  {"caller": "cloud", "class": "actuator", "levels": [0, 1], "decision": "allow"},
+  {"caller": "power", "class": "system", "decision": "allow"},
+  {"caller": "bus", "class": "actuator", "levels": [0, 1], "decision": "allow"}
+]

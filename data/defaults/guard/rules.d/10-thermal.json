@@ -1,0 +1,6 @@
+[
+  {"id": "tj-watch", "level": 1, "enter": "tj_c >= 80", "exit": "tj_c < 76", "hold_s": 60},
+  {"id": "tj-rising", "level": 1, "enter": "rate(tj_c) > 3", "exit": "rate(tj_c) < 1", "hold_s": 60},
+  {"id": "tj-shed", "level": 2, "enter": "tj_c >= 88", "exit": "tj_c < 83", "hold_s": 60},
+  {"id": "tj-protect", "level": 3, "enter": "tj_c >= 95"}
+]

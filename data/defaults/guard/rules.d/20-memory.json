@@ -1,0 +1,4 @@
+[
+  {"id": "memory-pressure", "level": 2, "enter": "psi_mem_some_pct > 20", "exit": "psi_mem_some_pct < 5", "hold_s": 60},
+  {"id": "memory-low", "level": 2, "enter": "mem_free_mb < 400", "exit": "mem_free_mb > 800", "hold_s": 60}
+]

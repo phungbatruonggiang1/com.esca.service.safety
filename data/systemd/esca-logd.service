@@ -1,0 +1,25 @@
+[Unit]
+Description=ESCA event log
+Requires=dbus.socket
+After=dbus.socket local-fs.target
+Before=esca-platform.target
+
+[Service]
+Type=notify
+NotifyAccess=main
+ExecStart=/usr/sbin/esca-logd
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=2
+WatchdogSec=10s
+User=root
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+StateDirectory=esca/log
+ReadWritePaths=/sys/fs/pstore /media
+MemoryMax=64M
+OOMScoreAdjust=-900
+
+[Install]
+WantedBy=esca-platform.target

@@ -1,0 +1,23 @@
+[Unit]
+Description=ESCA health monitor
+Requires=dbus.socket
+After=dbus.socket 
+Before=esca-platform.target
+
+[Service]
+Type=notify
+NotifyAccess=main
+ExecStart=/usr/sbin/esca-healthd
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=2
+WatchdogSec=10s
+User=esca-health
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+SupplementaryGroups=esca
+MemoryMax=64M
+
+[Install]
+WantedBy=esca-platform.target

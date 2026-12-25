@@ -1,0 +1,28 @@
+[Unit]
+Description=ESCA guard (protection level and write decisions)
+Requires=dbus.socket
+After=dbus.socket esca-healthd.service
+Before=esca-platform.target
+
+StartLimitIntervalSec=300
+StartLimitBurst=3
+StartLimitAction=reboot
+
+[Service]
+Type=notify
+NotifyAccess=main
+ExecStart=/usr/sbin/esca-guardd
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=2
+WatchdogSec=10s
+User=esca-guard
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+SupplementaryGroups=esca
+MemoryMax=64M
+OOMScoreAdjust=-900
+
+[Install]
+WantedBy=esca-platform.target
